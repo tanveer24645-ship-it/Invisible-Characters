@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invisible Character (ㅤ) — Copy &amp; Paste Blank Text</title>
+<meta name="description" content="Copy invisible characters and blank text for Discord, Instagram, WhatsApp, Free Fire and more. Free, no sign-up needed.">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 20px; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 28px; line-height: 1.3; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  .char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
+  .char-card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; text-align: center; }
+  .char-card .glyph { font-size: 32px; display: block; min-height: 44px; border: 1px dashed #ccc; border-radius: 6px; margin-bottom: 10px; line-height: 44px; }
+  .char-card code { font-size: 13px; color: #555; display: block; margin-bottom: 10px; }
+  button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  .cta { background: #f0f7ff; border: 1px solid #bcd8ff; border-radius: 10px; padding: 20px; margin: 28px 0; }
+  .cta a { font-weight: 700; }
+  footer { margin-top: 40px; font-size: 13px; color: #777; border-top: 1px solid #eee; padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<h1>Invisible Character (ㅤ) — Copy &amp; Paste Blank Text</h1>
+
+<p>An invisible character is a real Unicode character that looks completely blank. You can copy it and paste it into any username, bio, or message field. It works because platforms read it as valid text, not an empty space.</p>
+
+<p>People use blank text for invisible names on Discord, blank bios and highlights on Instagram, empty WhatsApp messages, and blank names in games like Free Fire and PUBG.</p>
+
+<h2>Copy an invisible character</h2>
+
+<p>Click any button below to copy that character. Then paste it wherever you need blank text.</p>
+
+<div class="char-grid">
+  <div class="char-card">
+    <span class="glyph">ㅤ</span>
+    <code>U+3164 — Hangul Filler</code>
+    <button onclick="copyChar('ㅤ', this)">Copy</button>
+  </div>
+  <div class="char-card">
+    <span class="glyph">&nbsp;</span>
+    <code>U+00A0 — No-Break Space</code>
+    <button onclick="copyChar(' ', this)">Copy</button>
+  </div>
+  <div class="char-card">
+    <span class="glyph">⠀</span>
+    <code>U+2800 — Braille Blank</code>
+    <button onclick="copyChar('⠀', this)">Copy</button>
+  </div>
+  <div class="char-card">
+    <span class="glyph">[ ]</span>
+    <code>U+200B — Zero Width Space</code>
+    <button onclick="copyChar('​', this)">Copy</button>
+  </div>
+</div>
+
+<div class="cta">
+  <strong>Need more sizes and characters?</strong><br>
+  The full free generator has every invisible character, blank text in small, medium and large sizes, and one-click copy for Discord, Instagram, WhatsApp, Free Fire and more — no sign-up needed.<br><br>
+  <a href="https://invisigenz.com/">Try the free InvisiGenz invisible character generator</a>
+</div>
+
+<h2>Where blank text works</h2>
+<ul>
+  <li><strong>Discord</strong> — invisible username and blank messages.</li>
+  <li><strong>Instagram</strong> — blank bio, blank highlights and empty captions.</li>
+  <li><strong>WhatsApp</strong> — send a blank message.</li>
+  <li><strong>Free Fire &amp; PUBG</strong> — blank in-game names (note: Garena blocked U+3164 in Free Fire names — U+00A0 is the character that works there now).</li>
+  <li><strong>Steam, TikTok, Facebook</strong> — blank names and bios.</li>
+</ul>
+
+<p>For the complete tool with all characters and sizes, visit <a href="https://invisigenz.com/">invisigenz.com</a>.</p>
+
+<footer>
+  A free resource page. The full generator is at <a href="https://invisigenz.com/">InvisiGenz</a>.
+</footer>
+
+<script>
+function copyChar(ch, btn) {
+  function done() { btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy"; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ch).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = ch; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Select manually"; }
+    document.body.removeChild(ta);
+  }
+}
+</script>
+
+</body>
+</html>
